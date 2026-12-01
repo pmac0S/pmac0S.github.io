@@ -158,3 +158,79 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12
 .paisagem::after { background: linear-gradient(var(--fundo), transparent 32%), radial-gradient(ellipse at center, #0009, transparent 85%); }
 .citacao-pessoal { padding: clamp(56px, 9vw, 110px) 12px 24px; color: var(--texto); }
 .citacao-pessoal footer { color: var(--secundario); }
+
+/* Redes sociais e contato */
+
+.redes-sociais {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rede-social {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: 22px;
+    color: var(--texto);
+    transition: transform .2s, border-color .2s;
+}
+
+.rede-social:hover {
+    transform: translateY(-3px);
+    border-color: var(--azul);
+    text-decoration: none;
+}
+
+.rede-social img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+:root[data-tema="claro"] .rede-social img {
+    filter: brightness(0);
+}
+
+.rede-social strong {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.rede-social small {
+    display: block;
+    font-size: 14px;
+    color: var(--secundario);
+    overflow-wrap: anywhere;
+}
+
+.rede-social div {
+    min-width: 0;
+}
+
+.rede-social .seta {
+    margin-left: auto;
+    color: var(--secundario);
+    font-size: 20px;
+}
+
+@media (max-width: 640px) {
+    .rede-social {
+        padding: 18px;
+        gap: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rede-social {
+        transition: none;
+    }
+
+    .rede-social:hover {
+        transform: none;
+    }
+}
