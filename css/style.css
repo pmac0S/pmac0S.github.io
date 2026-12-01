@@ -234,3 +234,37 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12
         transform: none;
     }
 }
+/* Certificações e eventos */
+
+.certificado {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--linha);
+}
+
+.certificado:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.certificado h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.certificado p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.certificado a {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--azul);
+    margin-top: 8px;
+    text-decoration: none;
+}
+
+.certificado a:hover {
+    text-decoration: underline;
+}
