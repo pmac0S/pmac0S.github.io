@@ -8,12 +8,13 @@
    Projetos | Pedro Ataide
   </title>
 <link href="css/style.css" rel="stylesheet"/>
-<script defer="" src="js/script.js">
-</script>
+<script defer="" src="js/script.js"></script>
 </head>
-<body class="subpage">
+<body class="page projetos">
 <header class="topbar">
-<nav aria-label="Navegação principal" class="paginas">
+<nav aria-label="Navegação principal" class="navigation"><a class="brand" href="index.html">
+    Pedro Ataide
+   </a>
 <a href="index.html">
 <span data-en="Home">
       Início
@@ -30,15 +31,11 @@
      </span>
 </a>
 <a href="sobre.html">
-    <span data-en="About me">Sobre mim</span>
+<span data-en="About me">Sobre mim</span>
 </a>
 <a href="contato.html">
-    <span data-en="Contact">Contato</span>
+<span data-en="Contact">Contato</span>
 </a>
-</nav>
-<a class="brand" href="index.html">
-    Pedro Ataide
-   </a>
 <div aria-label="Idioma e tema" class="controles" role="group">
 <button aria-label="English" id="en" lang="en" type="button">
      En
@@ -49,7 +46,7 @@
 <button aria-label="Alternar tema" id="tema" type="button">
      ◐
     </button>
-</div>
+</div></nav>
 </header>
 <main>
 <h1>
@@ -62,11 +59,10 @@
      Algumas coisas que construí durante a graduação.
     </span>
 </p>
-<article>
+<div class="project-grid"><article>
 <h2>
      SentinelaLog
-    </h2>
-<p class="meta">
+    </h2><p class="meta">
      2026 · Python · Groq API
     </p>
 <p>
@@ -79,13 +75,12 @@
       Contribuí com correções na segurança, validação de horários e testes do sistema.
      </span>
 </p>
-<a href="https://github.com/yuk1407/Projeto-de-FP">
+<a href="https://github.com/yuk1407/Projeto-de-FP" rel="noopener noreferrer">
 <span data-en="View repository ↗">
       Ver repositório ↗
      </span>
 </a>
-</article>
-<article id="bitsy">
+</article><article class="game-project" id="bitsy">
 <h2>A Última Roda</h2>
 <p class="meta">
      2026 · No-code · Pixel art
@@ -95,19 +90,17 @@
       Experiência narrativa inspirada na filosofia budista, desenvolvida com Bitsy Tuxedo para Introdução à Computação.
      </span>
 </p>
-<a href="https://urso-grande.itch.io/a-ultima-roda"
-   target="_blank" rel="noopener noreferrer">
+<p><span data-en="A young monk travels through temples and gardens on a journey about suffering, desire and happiness.">Um jovem monge atravessa templos e jardins em uma jornada sobre o sofrimento, o desejo e a felicidade.</span></p><p class="meta"><span data-en="Team: Enzo Leal, Bernardo Goudel and Pedro Ataide.">Equipe: Enzo Leal, Bernardo Goudel e Pedro Ataide.</span></p><a href="https://urso-grande.itch.io/a-ultima-roda" rel="noopener noreferrer" target="_blank">
 <span data-en="Play the game ↗">
       Jogar ↗
 </span>
 </a>
-</article>
-</main>
+</article></div></main>
 <footer>
 <span data-en="Pedro Ataide · Recife, Brazil">
     Pedro Ataide · Recife, Brasil
    </span>
-<a href="https://github.com/pmac0S">
+<a href="https://github.com/pmac0S" rel="noopener noreferrer">
     GitHub ↗
    </a>
 </footer>

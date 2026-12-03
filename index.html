@@ -8,12 +8,13 @@
    Início | Pedro Ataide
   </title>
 <link href="css/style.css" rel="stylesheet"/>
-<script defer="" src="js/script.js">
-</script>
+<script defer src="js/script.js"></script>
 </head>
-<body class="home">
+<body class="page index">
 <header class="topbar">
-<nav aria-label="Navegação principal" class="paginas">
+<nav aria-label="Navegação principal" class="navigation"><a class="brand" href="index.html">
+    Pedro Ataide
+</a>
 <a aria-current="page" href="index.html">
 <span data-en="Home">
       Início
@@ -30,14 +31,10 @@
      </span>
 </a>
 <a href="sobre.html">
-    <span data-en="About me">Sobre mim</span>
+<span data-en="About me">Sobre mim</span>
 </a>
 <a href="contato.html">
-    <span data-en="Contact">Contato</span>
-</a>
-</nav>
-<a class="brand" href="index.html">
-    Pedro Ataide
+<span data-en="Contact">Contato</span>
 </a>
 <div aria-label="Idioma e tema" class="controles" role="group">
 <button aria-label="English" id="en" lang="en" type="button">
@@ -49,31 +46,10 @@
 <button aria-label="Alternar tema" id="tema" type="button">
      ◐
     </button>
-</div>
-</header>
-<main>
-<section class="perfil">
-<p class="eyebrow" data-en="Recife, Brazil · Computer Science">
-     Recife, Brasil · Ciência da Computação
-    </p>
-<img alt="Foto de Pedro Ataide" height="64" src="img/perfil.webp" width="64"/>
-<div>
-<h1>
-      Pedro Ataide
-     </h1>
-<p class="headline" data-en="Curiosity is where it all begins.">
-      Tudo começa com curiosidade.
-     </p>
-<p>
-<span data-en="Computer Science student">
-       Estudante de Ciência da Computação
-      </span>
-</p>
-</div>
-</section>
-<section aria-label="Apresentação profissional" class="bio"><p data-en="I study Computer Science at CESAR School in Recife, Brazil. Driven by curiosity and a desire to understand how things work, I am developing my skills in programming, software and hardware.">Sou estudante de Ciência da Computação na CESAR School, em Recife, Pernambuco. Movido pela curiosidade e pelo desejo de compreender como as coisas funcionam, busco desenvolver meus conhecimentos em programação, software e hardware.</p><p data-en="I believe technology can drive social change and contribute to education and culture. I want to learn from different perspectives and build solutions that make a positive impact, especially in Brazil.">Acredito na tecnologia como instrumento de transformação social, capaz de contribuir para a educação e cultura. Quero conhecer diferentes perspectivas, ampliar meu repertório e desenvolver soluções que gerem impacto positivo, especialmente no Brasil.</p><p data-en="And, God willing, surpass Linus Torvalds in GitHub commits (Dreaming costs nothing).">E, se Deus quiser, superar Linus Torvalds em número de commits no GitHub (Sonhar não custa nada).</p><p><a href="https://github.com/pmac0S">GitHub ↗</a> · <a data-en="More about me →" href="sobre.html">Mais sobre mim →</a></p></section>
+</div></nav>
 
-<section class="projetos">
+</header>
+<main><section class="hero"><p class="eyebrow" data-en="Computer Science · Creativity">Ciência da Computação · Criatividade</p><h1><span class="plain" data-en="Between technology">Entre a tecnologia</span><span data-en="and art.">e a arte.</span></h1><p data-en="I believe technology can drive social change and contribute to education and culture.">Acredito na tecnologia como instrumento de transformação social, capaz de contribuir para a educação e cultura.</p><div class="buttons"><a class="button primary" data-en="Explore my projects" href="projetos.html">Conheça meus projetos</a><a class="button outline" data-en="About me" href="sobre.html">Sobre mim</a></div></section><section aria-label="Apresentação profissional" class="intro-copy"><p data-en="I study Computer Science at CESAR School in Recife, Brazil. I have been curious about how things work since childhood. Today I study programming, software and hardware.">Sou estudante de Ciência da Computação na CESAR School, em Recife, Pernambuco. Desde criança, tenho curiosidade em entender como as coisas funcionam. Hoje estudo programação, software e hardware.</p><p data-en="I want to explore the world, learn from different people and use technology to contribute to education, culture and health, especially in Brazil.">Quero conhecer o mundo, aprender com pessoas diferentes e usar a tecnologia para contribuir com a educação, a cultura e a saúde, especialmente no Brasil.</p><p data-en="And, God willing, surpass Linus Torvalds in GitHub commits (Dreaming costs nothing).">E, se Deus quiser, superar Linus Torvalds em número de commits no GitHub (Sonhar não custa nada).</p><p><a href="https://github.com/pmac0S" rel="noopener noreferrer">GitHub ↗</a> · <a data-en="More about me →" href="sobre.html">Mais sobre mim →</a></p></section><section class="home-grid"><section class="projetos">
 <h2>
 <span data-en="Recent projects">
       Projetos recentes
@@ -105,8 +81,7 @@
       2026 ↗
      </span>
 </a>
-</section>
-<section class="formacao">
+</section><section class="formacao">
 <h2>
 <span data-en="Education">
       Formação
@@ -114,29 +89,30 @@
 </h2>
 <div class="item">
 <div><div class="school-line">CESAR School</div><small><a data-en="Computer Science" href="estudos.html">Ciência da Computação</a></small></div>
-<div class="school-meta"><a aria-label="CESAR School" class="school-icon" href="https://www.cesar.school/" rel="noopener noreferrer" target="_blank"><img alt="CESAR School" src="img/cesar-school.png"/></a>
+<div class="school-meta">
 <span class="muted">
 <span data-en="2026 – present">
        2026 – atual
       </span>
-</span></div>
+</span><a aria-label="CESAR School" class="school-icon" href="https://www.cesar.school/" rel="noopener noreferrer" target="_blank"><img alt="CESAR School" src="img/cesar-school.png"/></a></div>
 </div>
-</section>
-</main>
-<figure class="paisagem">
+</section></section><figure class="paisagem">
 <img alt="" class="foto-amazonia" src="img/amazonia.webp"/>
 <img alt="" class="foto-recife" src="img/recife.webp"/>
-<blockquote class="citacao citacao-paisagem"><p data-en="“Beyond fear lies the world.”">“Depois do medo, vem o mundo.”</p><footer data-en="— Attributed to Clarice Lispector">— Atribuída a Clarice Lispector</footer></blockquote>
+
+<blockquote class="citacao citacao-paisagem citacao-escuro"><p data-en="“Beyond fear lies the world.”">“Depois do medo, vem o mundo.”</p><footer>— Clarice Lispector</footer></blockquote>
+<blockquote class="citacao citacao-paisagem citacao-claro"><p data-en="“Know thyself.”">“Conhece a ti mesmo.”</p><footer data-en="— Socrates">— Sócrates</footer></blockquote>
 <figcaption>
 <span class="legenda-amazonia" data-en="Amazon rivers — Brazil">Rios da Amazônia — Brasil</span>
 <span class="legenda-recife" data-en="Recife — Pernambuco, Brazil">Recife — Pernambuco, Brasil</span>
 </figcaption>
-</figure>
+</figure></main>
+
 <footer>
 <span data-en="Pedro Ataide · Recife, Brazil">
     Pedro Ataide · Recife, Brasil
    </span>
-<a href="https://github.com/pmac0S">
+<a href="https://github.com/pmac0S" rel="noopener noreferrer">
     GitHub ↗
    </a>
 </footer>

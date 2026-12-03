@@ -8,12 +8,13 @@
    Estudos | Pedro Ataide
   </title>
 <link href="css/style.css" rel="stylesheet"/>
-<script defer="" src="js/script.js">
-</script>
+<script defer="" src="js/script.js"></script>
 </head>
-<body class="subpage">
+<body class="page estudos">
 <header class="topbar">
-<nav aria-label="Navegação principal" class="paginas">
+<nav aria-label="Navegação principal" class="navigation"><a class="brand" href="index.html">
+    Pedro Ataide
+   </a>
 <a href="index.html">
 <span data-en="Home">
       Início
@@ -30,15 +31,11 @@
      </span>
 </a>
 <a href="sobre.html">
-    <span data-en="About me">Sobre mim</span>
+<span data-en="About me">Sobre mim</span>
 </a>
 <a href="contato.html">
-    <span data-en="Contact">Contato</span>
+<span data-en="Contact">Contato</span>
 </a>
-</nav>
-<a class="brand" href="index.html">
-    Pedro Ataide
-   </a>
 <div aria-label="Idioma e tema" class="controles" role="group">
 <button aria-label="English" id="en" lang="en" type="button">
      En
@@ -49,7 +46,7 @@
 <button aria-label="Alternar tema" id="tema" type="button">
      ◐
     </button>
-</div>
+</div></nav>
 </header>
 <main>
 <h1>
@@ -61,13 +58,13 @@
 <span data-en="My academic background and the technologies I study.">Minha formação e as tecnologias que estudo.</span>
 </p>
 <section>
-<h2>
+<h2 class="education-heading">
 <span data-en="Education">
       Formação acadêmica
-     </span>
+     </span><a aria-label="CESAR School" class="school-icon" href="https://www.cesar.school/" rel="noopener noreferrer" target="_blank"><img alt="CESAR School" src="img/cesar-school.png"/></a>
 </h2>
 <p>
-<span class="school-line"><span data-en="Computer Science — CESAR School">Ciência da Computação — CESAR School</span><a aria-label="CESAR School" class="school-icon" href="https://www.cesar.school/" rel="noopener noreferrer" target="_blank"><img alt="CESAR School" src="img/cesar-school.png"/></a></span>
+<span class="school-line"><span data-en="Computer Science — CESAR School">Ciência da Computação — CESAR School</span></span>
 </p>
 <p class="muted">
 <span data-en="2026 – present">
@@ -76,100 +73,92 @@
 </p>
 </section>
 <section>
-    <h2 data-en="Certifications">Certificações</h2>
-
-    <div class="certificado">
-        <h3>Python</h3>
-        <p>Santander Open Academy</p>
-        <p class="muted" data-en="October 2026 · 8 hours">
+<h2 data-en="Certifications">Certificações</h2>
+<div class="certificado"><h3>JavaScript Essentials 1</h3><p>Cisco Networking Academy · CESAR School</p><p class="muted" data-en="December 2026">Dezembro de 2026</p><a data-en="View certificate ↗" href="certificados/javascript.pdf" rel="noopener noreferrer" target="_blank">Ver certificado ↗</a></div>
+<div class="certificado">
+<h3>Python</h3>
+<p>Santander Open Academy</p>
+<p class="muted" data-en="October 2026 · 8 hours">
             Outubro de 2026 · 8 horas
         </p>
-        <a href="certificados/python.pdf" target="_blank"
-           rel="noopener noreferrer" data-en="View certificate ↗">
+<a data-en="View certificate ↗" href="certificados/python.pdf" rel="noopener noreferrer" target="_blank">
             Ver certificado ↗
         </a>
-    </div>
-
-    <div class="certificado">
-        <h3>Hacking the Business — Hands on by CISSA</h3>
-        <p>CESAR / CISSA</p>
-        <p class="muted" data-en="October 2026 · 10 hours">
+</div>
+<div class="certificado">
+<h3>Hacking the Business — Hands on by CISSA</h3>
+<p>CESAR / CISSA</p>
+<p class="muted" data-en="October 2026 · 10 hours">
             Outubro de 2026 · 10 horas
         </p>
-        <a href="certificados/hacking-the-business.pdf" target="_blank"
-           rel="noopener noreferrer" data-en="View certificate ↗">
+<a data-en="View certificate ↗" href="certificados/hacking-the-business.pdf" rel="noopener noreferrer" target="_blank">
             Ver certificado ↗
         </a>
-    </div>
-
-    <div class="certificado">
-        <h3>Operating Systems Basics</h3>
-        <p>Cisco Networking Academy</p>
-        <p class="muted" data-en="September 2026">
+</div>
+<div class="certificado">
+<h3>Operating Systems Basics</h3>
+<p>Cisco Networking Academy</p>
+<p class="muted" data-en="September 2026">
             Setembro de 2026
         </p>
-        <a href="certificados/sistemas-operacionais.pdf" target="_blank"
-           rel="noopener noreferrer" data-en="View certificate ↗">
+<a data-en="View certificate ↗" href="certificados/sistemas-operacionais.pdf" rel="noopener noreferrer" target="_blank">
             Ver certificado ↗
         </a>
-    </div>
-
-    <div class="certificado">
-        <h3 data-en="Agile Project Management with Scrum and Kanban">
+</div>
+<div class="certificado">
+<h3 data-en="Agile Project Management with Scrum and Kanban">
             Gestão Ágil de Projetos com Scrum e Kanban
         </h3>
-        <p>Senac</p>
-        <p class="muted" data-en="September 2026">
+<p>Senac</p>
+<p class="muted" data-en="September 2026">
             Setembro de 2026
         </p>
-    </div>
-
-    <div class="certificado">
-        <h3 data-en="Computer Hardware Basics">
+</div>
+<div class="certificado">
+<h3 data-en="Computer Hardware Basics">
             Fundamentos de Hardware de Computadores
         </h3>
-        <p>Cisco Networking Academy</p>
-        <p class="muted" data-en="September 2026">
+<p>Cisco Networking Academy</p>
+<p class="muted" data-en="September 2026">
             Setembro de 2026
         </p>
-        <a href="certificados/hardware.pdf" target="_blank"
-           rel="noopener noreferrer" data-en="View certificate ↗">
+<a data-en="View certificate ↗" href="certificados/hardware.pdf" rel="noopener noreferrer" target="_blank">
             Ver certificado ↗
         </a>
-    </div>
+</div>
 </section>
-
 <section>
-    <h2 data-en="Events and participation">
+<h2 data-en="Events and participation">
         Eventos e participações
     </h2>
-
-    <div class="certificado">
-        <h3 data-en="Inside major companies: working with technology in practice">
+<div class="certificado">
+<h3>Festival REC'n'Play 2026</h3>
+<p class="muted" data-en="November 2026 · 8 hours">Novembro de 2026 · 8 horas</p>
+<a data-en="View certificate ↗" href="certificados/recnplay-2026.webp" rel="noopener noreferrer" target="_blank">Ver certificado ↗</a>
+</div>
+<div class="certificado">
+<h3 data-en="Inside major companies: working with technology in practice">
             Por dentro das grandes empresas:
             como é trabalhar com tecnologia na prática
         </h3>
-        <p>CESAR School</p>
-        <p class="muted" data-en="August 2026 · 1.5 hours">
+<p>CESAR School</p>
+<p class="muted" data-en="August 2026 · 1.5 hours">
             Agosto de 2026 · 1h30
         </p>
-        <a href="certificados/encontro-cesar.pdf" target="_blank"
-           rel="noopener noreferrer" data-en="View certificate ↗">
+<a data-en="View certificate ↗" href="certificados/encontro-cesar.pdf" rel="noopener noreferrer" target="_blank">
             Ver certificado ↗
         </a>
-    </div>
-
-    <div class="certificado">
-        <h3>Festival REC'n'Play 2025</h3>
-        <p>Porto Digital · Ampla · Sebrae</p>
-        <p class="muted" data-en="October 2025 · 3 hours">
+</div>
+<div class="certificado">
+<h3>Festival REC'n'Play 2025</h3>
+<p>Porto Digital · Ampla · Sebrae</p>
+<p class="muted" data-en="October 2025 · 3 hours">
             Outubro de 2025 · 3 horas
         </p>
-        <a href="certificados/rec-n-play.webp" target="_blank"
-           rel="noopener noreferrer" data-en="View certificate ↗">
+<a data-en="View certificate ↗" href="certificados/rec-n-play.webp" rel="noopener noreferrer" target="_blank">
             Ver certificado ↗
         </a>
-    </div>
+</div>
 </section>
 <section>
 <h2>
@@ -178,45 +167,44 @@
      </span>
 </h2>
 <div class="tecnologias">
-<a href="https://www.python.org/">
+<a href="https://www.python.org/" rel="noopener noreferrer">
       Python
      </a>
-<a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML">
+<a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML" rel="noopener noreferrer">
       HTML
      </a>
-<a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS">
+<a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS" rel="noopener noreferrer">
       CSS
      </a>
-<a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript">
+<a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" rel="noopener noreferrer">
       JavaScript
      </a>
-<a href="https://git-scm.com/">
+<a href="https://git-scm.com/" rel="noopener noreferrer">
       Git
      </a>
-<a href="https://github.com/">
+<a href="https://github.com/" rel="noopener noreferrer">
       GitHub
      </a>
-<a href="https://code.visualstudio.com/">
+<a href="https://code.visualstudio.com/" rel="noopener noreferrer">
       VS Code
      </a>
-<a href="https://www.figma.com/">
+<a href="https://www.figma.com/" rel="noopener noreferrer">
       Figma
      </a>
-<a href="https://slack.com/">
+<a href="https://slack.com/" rel="noopener noreferrer">
       Slack
      </a>
-<a href="https://www.arduino.cc/">
+<a href="https://www.arduino.cc/" rel="noopener noreferrer">
       Arduino
      </a>
 </div>
 </section>
-
 </main>
 <footer>
 <span data-en="Pedro Ataide · Recife, Brazil">
     Pedro Ataide · Recife, Brasil
    </span>
-<a href="https://github.com/pmac0S">
+<a href="https://github.com/pmac0S" rel="noopener noreferrer">
     GitHub ↗
    </a>
 </footer>

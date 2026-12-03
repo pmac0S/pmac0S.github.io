@@ -1,45 +1,23 @@
+# Apple Design
 
-# Portfólio — Pedro Ataide
+Meu portfólio pessoal, desenvolvido com HTML, CSS e JavaScript, inspirado na linguagem visual da Apple. O projeto reúne minha formação, projetos acadêmicos e interesses pessoais.
 
-Portfólio pessoal e acadêmico desenvolvido para a disciplina de Introdução à Computação, do curso de Ciência da Computação na CESAR School.
+## Como executar
 
-## Acesse o portfólio
-
-https://pmac0s.github.io/
-
-## Tecnologias utilizadas
-
-- HTML5 — estrutura e semântica.
-- CSS3 — estilização, Flexbox, Grid e responsividade.
-- JavaScript — interatividade, tradução e alternância de temas.
-- Git e GitHub — controle de versão.
-- GitHub Pages — hospedagem do site.
-
-## Páginas
-
-- **Início:** apresentação profissional.
-- **Projetos:** projetos acadêmicos desenvolvidos.
-- **Estudos:** formação, certificações e tecnologias.
-- **Sobre mim:** biografia, interesses pessoais, arte e cultura.
+Abra `index.html` no navegador ou utilize a extensão Live Server no VS Code.
 
 ## Funcionalidades
 
-- Alternância entre tema claro e escuro.
-- Tradução entre português e inglês.
-- Layout responsivo.
-- Navegação entre páginas.
-- Links externos interativos.
+- Cinco páginas: início, projetos, estudos, sobre mim e contato.
+- Temas claro e escuro, com paisagens e citações diferentes.
+- Alternância entre português e inglês, com preferências salvas no navegador.
+- Layout responsivo e galeria de referências pessoais.
 
-## Validação
+## Organização
 
-As quatro páginas HTML foram verificadas utilizando o W3C Nu HTML Checker, sem erros ou avisos.
+- `css/style.css`: estilos e responsividade.
+- `js/script.js`: idioma e tema.
+- `img/`: imagens locais.
+- `certificados/`: documentos de formação e participação.
 
-## Executar localmente
-
-Abra o arquivo `index.html` no navegador ou utilize a extensão Live Preview no VS Code.
-
-## Autor
-
-Pedro Ataide — Estudante de Ciência da Computação na CESAR School.
-
-Recife, Pernambuco — Brasil, 2026.
+As imagens de Monet e da ararinha-azul são carregadas por links externos do portfólio original.

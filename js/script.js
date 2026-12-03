@@ -4,10 +4,18 @@ const tema = document.querySelector('#tema');
 const textos = document.querySelectorAll('[data-en]');
 textos.forEach(texto => texto.dataset.pt = texto.textContent);
 function ler(chave, padrao) {
-    try { return localStorage.getItem(chave) || padrao; } catch { return padrao; }
+    try {
+        return localStorage.getItem(chave) || padrao;
+    } catch {
+        return padrao;
+    }
 }
 function salvar(chave, valor) {
-    try { localStorage.setItem(chave, valor); } catch {}
+    try {
+        localStorage.setItem(chave, valor);
+    } catch {
+        // O site continua funcionando sem armazenamento local.
+    }
 }
 let idioma = ler('idioma', 'pt');
 function mudarIdioma(valor) {
@@ -17,10 +25,14 @@ function mudarIdioma(valor) {
     document.querySelector('#en').setAttribute('aria-pressed', idioma === 'en');
     document.querySelector('#pt').setAttribute('aria-pressed', idioma === 'pt');
     document.querySelector('nav').setAttribute('aria-label', idioma === 'en' ? 'Main navigation' : 'Navegação principal');
-    const foto = document.querySelector('.perfil img');
-    if (foto) foto.alt = idioma === 'en' ? 'Photo of Pedro Ataide' : 'Foto de Pedro Ataide';
-    const bio = document.querySelector('.bio');
-    if (bio) bio.setAttribute('aria-label', idioma === 'en' ? 'Professional introduction' : 'Apresentação profissional');
+    const apresentacao = document.querySelector('.intro-copy');
+    if (apresentacao) {
+        apresentacao.setAttribute('aria-label', idioma === 'en' ? 'Professional introduction' : 'Apresentação profissional');
+    }
+    document.querySelectorAll('[data-alt-en]').forEach(img => {
+        if (!img.dataset.altPt) img.dataset.altPt = img.alt;
+        img.alt = idioma === 'en' ? img.dataset.altEn : img.dataset.altPt;
+    });
     atualizarTema();
     salvar('idioma', idioma);
 }
