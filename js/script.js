@@ -9,9 +9,9 @@ function update() {
     translations.forEach(e=>e.textContent=e.dataset[lang]);
     $('#pt').classList.toggle('active',lang==='pt');
     $('#en').classList.toggle('active',lang==='en');
-    $('#theme').setAttribute('aria-label',lang==='pt'?(dark?'Ativar modo claro':'Ativar modo escuro'):(dark?'Switch to light mode':'Switch to dark mode'));
-    $('#theme').setAttribute('aria-pressed',String(dark));
-    $('#theme').title=$('#theme').getAttribute('aria-label');
+    ($('#theme')||$('#tema')).setAttribute('aria-label',lang==='pt'?(dark?'Ativar modo claro':'Ativar modo escuro'):(dark?'Switch to light mode':'Switch to dark mode'));
+    ($('#theme')||$('#tema')).setAttribute('aria-pressed',String(dark));
+    ($('#theme')||$('#tema')).title=($('#theme')||$('#tema')).getAttribute('aria-label');
     if ($('#landscape') && $('#caption')) {
         $('#landscape').src=dark?'img/amazon.webp':'img/recife.webp';
         $('#landscape').alt=dark?'Amazônia':'Recife Antigo';
@@ -28,7 +28,7 @@ $('#en').onclick=()=> {
     lang='en';
     update()
 };
-$('#theme').onclick=()=> {
+($('#theme')||$('#tema')).onclick=()=> {
     dark=!dark;
     update()
 };
@@ -36,7 +36,8 @@ update();
 
 // Animação de abertura
 const intro=$('#intro');
-if(sessionStorage.getItem('intro'))intro.remove();
+if(!intro){}
+else if(sessionStorage.getItem('intro'))intro.remove();
 else {
     sessionStorage.setItem('intro','1');
     setTimeout(()=> {
@@ -57,6 +58,7 @@ const paths= {
 const popup=$('#popup');
 let current;
 function close() {
+    if(!popup) return;
     popup.classList.remove("visible");
     document.body.classList.remove("preview-active", "map-preview-active");
     current?.classList.remove("preview-selected");
@@ -64,7 +66,7 @@ function close() {
     resetMotion();
 }
 function show(e) {
-    if(current===e) return;
+    if(!popup || current===e) return;
     close();
     current=e;
     const k=e.dataset.popup;
@@ -121,7 +123,7 @@ function resetMotion() {
     cancelAnimationFrame(motionFrame);
     motionFrame=0; lastTime=0;
     position.fill(0); velocity.fill(0); target.fill(0);
-    motionKeys.forEach(key=>popup.style.removeProperty(key));
+    if(popup) motionKeys.forEach(key=>popup.style.removeProperty(key));
 }
 function animateMotion(time) {
     const dt=Math.min(0.025,(time-(lastTime||time-16))/1000);
@@ -165,7 +167,7 @@ document.querySelectorAll('.hover').forEach(e=> {
     e.addEventListener('click',()=>show(e))
 });
 document.addEventListener('pointerdown',e=> {
-    if(!e.target.closest('.hover')&&!popup.contains(e.target))close()
+    if(!e.target.closest('.hover')&&!popup?.contains(e.target))close()
 });
 document.addEventListener('keydown',e=> {
     if(e.key==='Escape')close()
