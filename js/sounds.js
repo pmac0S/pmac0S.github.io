@@ -80,7 +80,7 @@
     function play(hover) {
         if (!enabled || !context || context.state !== 'running') return;
         if (hover) stopHover();
-        const [type,start,end,attack,decay,release,level] = hover ? ['triangle',900,1200,.002,.05,.02,.10] : ['sine',1400,320,.001,.07,.03,.36];
+        const [type,start,end,attack,decay,release,level] = hover ? ['triangle',900,1200,.002,.05,.02,.20] : ['sine',1400,320,.001,.07,.03,.72];
         const t = context.currentTime, duration = attack+decay+release;
         const osc = context.createOscillator(), gain = context.createGain();
         osc.type = type;
