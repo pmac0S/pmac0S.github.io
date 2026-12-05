@@ -3,77 +3,34 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title data-en="Studies | Pedro Ataide">
-   Estudos | Pedro Ataide
-  </title>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Estudos | Pedro Ataide</title>
+<link href="img/favicon.png?v=6" rel="icon" sizes="128x128" type="image/png"/>
 <link href="css/style.css" rel="stylesheet"/>
 <script defer="" src="js/script.js"></script>
 </head>
-<body class="page estudos">
-<header class="topbar">
-<nav aria-label="Navegação principal" class="navigation"><a class="brand" href="index.html">
-    Pedro Ataide
-   </a>
-<a href="index.html">
-<span data-en="Home">
-      Início
-     </span>
-</a>
-<a href="projetos.html">
-<span data-en="Projects">
-      Projetos
-     </span>
-</a>
-<a aria-current="page" href="estudos.html">
-<span data-en="Studies">
-      Estudos
-     </span>
-</a>
-<a href="sobre.html">
-<span data-en="About me">Sobre mim</span>
-</a>
-<a href="contato.html">
-<span data-en="Contact">Contato</span>
-</a>
-<div aria-label="Idioma e tema" class="controles" role="group">
-<button aria-label="English" id="en" lang="en" type="button">
-     En
-    </button>
-<button aria-label="Português" id="pt" lang="pt-BR" type="button">
-     Pt
-    </button>
-<button aria-label="Alternar tema" id="tema" type="button">
-     ◐
-    </button>
-</div></nav>
-</header>
+<body class="subpage studies-page">
+<div aria-hidden="true" id="intro">
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+</div>
 <main>
-<h1>
-<span data-en="Studies">
-     Estudos
-    </span>
-</h1>
-<p class="muted">
-<span data-en="My academic background and the technologies I study.">Minha formação e as tecnologias que estudo.</span>
-</p>
+<header>
+<div class="controls">
+<button id="en">EN</button>
+<button id="pt">PT</button>
+<button aria-label="Alternar tema" id="theme"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.5"></circle><path d="M12 3 A9 9 0 0 0 12 21 Z" fill="currentColor"></path></svg></button>
+</div>
+
+
+<a class="back" data-en="← Home" href="index.html">← Início</a><h1 class="page-title" data-en="Studies">Estudos</h1></header>
+
+<div class="page-content">
+
 <section>
-<h2 class="education-heading">
-<span data-en="Education">
-      Formação acadêmica
-     </span><a aria-label="CESAR School" class="school-icon" href="https://www.cesar.school/" rel="noopener noreferrer" target="_blank"><img alt="CESAR School" src="img/cesar-school.png"/></a>
-</h2>
-<p>
-<span class="school-line"><span data-en="Computer Science — CESAR School">Ciência da Computação — CESAR School</span></span>
-</p>
-<p class="muted">
-<span data-en="2026 – present">
-      2026 – atualmente
-     </span>
-</p>
-</section>
-<section>
-<h2 data-en="Certifications">Certificações</h2>
+<h2 class="cert-accent" data-en="Certifications">Certificações</h2>
 <div class="certificado"><h3>JavaScript Essentials 1</h3><p>Cisco Networking Academy · CESAR School</p><p class="muted" data-en="December 2026">Dezembro de 2026</p><a data-en="View certificate ↗" href="certificados/javascript.pdf" rel="noopener noreferrer" target="_blank">Ver certificado ↗</a></div>
 <div class="certificado">
 <h3>Python</h3>
@@ -128,7 +85,7 @@
 </div>
 </section>
 <section>
-<h2 data-en="Events and participation">
+<h2 class="event-accent" data-en="Events and participation">
         Eventos e participações
     </h2>
 <div class="certificado">
@@ -160,53 +117,13 @@
         </a>
 </div>
 </section>
-<section>
-<h2>
-<span data-en="Languages and technologies">
-      Linguagens e tecnologias
-     </span>
-</h2>
-<div class="tecnologias">
-<a href="https://www.python.org/" rel="noopener noreferrer">
-      Python
-     </a>
-<a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML" rel="noopener noreferrer">
-      HTML
-     </a>
-<a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS" rel="noopener noreferrer">
-      CSS
-     </a>
-<a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" rel="noopener noreferrer">
-      JavaScript
-     </a>
-<a href="https://git-scm.com/" rel="noopener noreferrer">
-      Git
-     </a>
-<a href="https://github.com/" rel="noopener noreferrer">
-      GitHub
-     </a>
-<a href="https://code.visualstudio.com/" rel="noopener noreferrer">
-      VS Code
-     </a>
-<a href="https://www.figma.com/" rel="noopener noreferrer">
-      Figma
-     </a>
-<a href="https://slack.com/" rel="noopener noreferrer">
-      Slack
-     </a>
-<a href="https://www.arduino.cc/" rel="noopener noreferrer">
-      Arduino
-     </a>
-</div>
-</section>
+</div><footer><span>© 2026 Pedro Ataide</span><nav aria-label="Páginas" class="page-links"><a href="projetos.html"><span aria-hidden="true" class="key">P</span><span data-en="Projects">Projetos</span></a><a aria-current="page" href="estudos.html"><span aria-hidden="true" class="key">E</span><span data-en="Studies">Estudos</span></a></nav></footer>
 </main>
-<footer>
-<span data-en="Pedro Ataide · Recife, Brazil">
-    Pedro Ataide · Recife, Brasil
-   </span>
-<a href="https://github.com/pmac0S" rel="noopener noreferrer">
-    GitHub ↗
-   </a>
-</footer>
+<figure class="landscape-band">
+<img alt="Recife Antigo" id="landscape" src="img/recife.webp"/>
+<figcaption id="caption">Recife — Pernambuco, Brasil</figcaption>
+</figure>
+<div hidden="" id="popup" role="region">
+</div>
 </body>
 </html>

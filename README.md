@@ -1,23 +1,18 @@
-# Apple Design
+# Portfólio — Pedro Ataide
 
-Meu portfólio pessoal, desenvolvido com HTML, CSS e JavaScript, inspirado na linguagem visual da Apple. O projeto reúne minha formação, projetos acadêmicos e interesses pessoais.
+Portfólio pessoal e acadêmico desenvolvido com HTML, CSS e JavaScript.
+
+## Estrutura
+
+- `index.html`: apresentação pessoal.
+- `cesar.html`: formação acadêmica e galeria de fotografias.
+- `projetos.html`: projetos desenvolvidos.
+- `estudos.html`: certificações e eventos.
+- `css/`: estilos.
+- `js/`: interações, animações, temas e idiomas.
+- `img/`: recursos visuais.
+- `certificados/`: documentos e imagens de certificações.
 
 ## Como executar
 
-Abra `index.html` no navegador ou utilize a extensão Live Server no VS Code.
-
-## Funcionalidades
-
-- Cinco páginas: início, projetos, estudos, sobre mim e contato.
-- Temas claro e escuro, com paisagens e citações diferentes.
-- Alternância entre português e inglês, com preferências salvas no navegador.
-- Layout responsivo e galeria de referências pessoais.
-
-## Organização
-
-- `css/style.css`: estilos e responsividade.
-- `js/script.js`: idioma e tema.
-- `img/`: imagens locais.
-- `certificados/`: documentos de formação e participação.
-
-As imagens de Monet e da ararinha-azul são carregadas por links externos do portfólio original.
+Abra `index.html` no navegador ou utilize um servidor local.
