@@ -56,12 +56,10 @@ const paths= {
 
 // Pré-visualizações flutuantes
 const popup=$('#popup');
-let current, revealTimer;
+let current;
 function close() {
     if(!popup) return;
-    clearTimeout(revealTimer);
-    if(current && teams[current.dataset.popup]) { current.setAttribute("aria-expanded","false"); document.dispatchEvent(new Event("pokemon-close")); }
-    popup.classList.remove("visible", "pokemon-open", "pokemon-revealing");
+    popup.classList.remove("visible");
     document.body.classList.remove("preview-active", "map-preview-active");
     current?.classList.remove("preview-selected");
     current=null;
@@ -88,14 +86,7 @@ function show(e) {
         indicator.className='pokemon-audio-indicator';
         indicator.setAttribute('aria-hidden','true');
         for(let i=0;i<4;i++) indicator.append(document.createElement('span'));
-        const ball=document.createElement('img');
-        ball.className='pokeball-opening'; ball.alt='';
-        ball.src='img/pokeball-opening.gif?'+performance.now();
-        popup.classList.add('pokemon-open','pokemon-revealing');
-        e.setAttribute('aria-expanded','true');
-        popup.append(indicator,grid,ball);
-        document.dispatchEvent(new CustomEvent('pokemon-open',{detail:k}));
-        revealTimer=setTimeout(()=>{ if(current===e){popup.classList.remove('pokemon-revealing');ball.remove();} },reducedMotion.matches?0:600);
+        popup.append(indicator,grid)
     }
     else if(k==='cesar') {
         const data={"pt": {"meta": "Bacharelado em Ciência da Computação · 2026 – atualmente", "text": "Estudo Ciência da Computação na CESAR School, localizada no Recife Antigo e integrada ao ecossistema de inovação do Porto Digital. A instituição utiliza metodologias de aprendizagem baseadas em problemas (PBL), aproximando a formação acadêmica dos desafios reais do mercado de tecnologia."}, "en": {"meta": "BSc in Computer Science · 2026 – present", "text": "I study Computer Science at CESAR School, located in Recife Antigo and part of the Porto Digital innovation ecosystem. The institution uses problem-based learning (PBL), connecting academic education with real-world challenges in the technology industry."}}[lang];
@@ -168,11 +159,6 @@ reducedMotion.addEventListener('change',resetMotion);
 
 // Eventos de interação
 document.querySelectorAll('.hover').forEach(e=> {
-    if(teams[e.dataset.popup]) {
-        e.setAttribute('aria-expanded','false');
-        e.addEventListener('click',()=>{if(current===e)close();else show(e);});
-        return;
-    }
     e.addEventListener('pointerenter',v=> {
         if(v.pointerType==='mouse'){show(e);movePreview(v,e)}
     });
@@ -185,7 +171,7 @@ document.querySelectorAll('.hover').forEach(e=> {
     e.addEventListener('click',()=>show(e))
 });
 document.addEventListener('pointerdown',e=> {
-    if(!e.target.closest('.hover, #sound-toggle')&&!popup?.contains(e.target))close()
+    if(!e.target.closest('.hover')&&!popup?.contains(e.target))close()
 });
 document.addEventListener('keydown',e=> {
     if(e.key==='Escape')close()
