@@ -51,11 +51,26 @@
         track.play().catch(() => { if (music === track) stopMusic(); });
     }
     window.addEventListener('pagehide', stopMusic);
-    let selectedRegion = null;
-    document.addEventListener('pokemon-open', e => { selectedRegion=e.detail; playRegion(selectedRegion); });
-    document.addEventListener('pokemon-close', () => { selectedRegion=null; stopMusic(); });
+    const regionTarget = node => {
+        const el = node instanceof Element ? node.closest('[data-popup]') : null;
+        return el && regions.has(el.dataset.popup) ? el : null;
+    };
+    document.addEventListener('pointerover', e => {
+        if (e.pointerType !== 'mouse') return;
+        const el = regionTarget(e.target);
+        if (el && el !== regionTarget(e.relatedTarget)) playRegion(el.dataset.popup);
+    });
+    document.addEventListener('pointerout', e => {
+        if (e.pointerType !== 'mouse') return;
+        const el = regionTarget(e.target);
+        if (el && el !== regionTarget(e.relatedTarget) && currentRegion === el.dataset.popup) stopMusic();
+    });
     window.addEventListener('blur', stopMusic);
     document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); });
+    document.addEventListener('pointerdown', e => {
+        const el = regionTarget(e.target);
+        if (e.pointerType === 'mouse' && el) playRegion(el.dataset.popup);
+    });
     function unlock() {
         if (!enabled) return Promise.resolve(false);
         try {
@@ -109,7 +124,7 @@
         enabled = !enabled;
         try { localStorage.setItem(key,enabled?'on':'off'); } catch (_) {}
         refresh();
-        if (enabled) { if (selectedRegion) playRegion(selectedRegion); if (await unlock()) play(false); }
+        if (enabled) { if (await unlock()) play(false); }
         else { stopMusic(); stopHover(); if (context?.state === 'running') context.suspend().catch(()=>{}); }
     });
 })();
