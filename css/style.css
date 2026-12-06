@@ -754,7 +754,7 @@ footer {display:flex;align-items:center;justify-content:space-between;gap:12px;f
 #sound-toggle svg{width:17px;height:17px;display:block}#sound-toggle:hover{opacity:1}#sound-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 /* Indicador de reproducao das trilhas Pokemon */
-.pokemon-audio-indicator { height: 13px; display:flex; align-items:center; justify-content:flex-end; gap:3px; margin:0 3px 3px; visibility:hidden; color:var(--muted); }
+.pokemon-audio-indicator { height: 13px; display:flex; align-items:center; justify-content:flex-end; gap:3px; margin:0 3px 3px; visibility:hidden; color:#e53935; }
 #popup.visible.music-playing .pokemon-audio-indicator { visibility:visible; }
 .pokemon-audio-indicator span { width:2px; height:12px; border-radius:2px; background:currentColor; transform:scaleY(.45); }
 #popup.visible.music-playing .pokemon-audio-indicator span { animation:pokemon-audio-wave .65s ease-in-out infinite alternate; }
