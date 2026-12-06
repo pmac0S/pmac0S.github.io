@@ -26,7 +26,13 @@
     new MutationObserver(refresh).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
     let music = null, currentRegion = null;
     const regions = new Set(['Kanto','Johto','Sinnoh','Unova','Kalos']);
+    const popup = document.getElementById('popup');
+    function showMusicIndicator(active) {
+        if (!popup) return;
+        popup.classList.toggle('music-playing', active);
+    }
     function stopMusic() {
+        showMusicIndicator(false);
         if (music) { music.pause(); music.currentTime = 0; }
         music = null; currentRegion = null;
     }
@@ -38,6 +44,10 @@
         track.volume = 0.45;
         music = track; currentRegion = region;
         track.loop = true;
+        track.addEventListener('playing', () => { if (music === track && enabled) showMusicIndicator(true); });
+        for (const event of ['pause', 'waiting', 'ended', 'error']) {
+            track.addEventListener(event, () => { if (music === track) showMusicIndicator(false); });
+        }
         track.play().catch(() => { if (music === track) stopMusic(); });
     }
     window.addEventListener('pagehide', stopMusic);

@@ -82,7 +82,11 @@ function show(e) {
             cell.append(img,document.createTextNode(name));
             grid.append(cell)
         }
-        popup.append(grid)
+        const indicator=document.createElement('div');
+        indicator.className='pokemon-audio-indicator';
+        indicator.setAttribute('aria-hidden','true');
+        for(let i=0;i<4;i++) indicator.append(document.createElement('span'));
+        popup.append(indicator,grid)
     }
     else if(k==='cesar') {
         const data={"pt": {"meta": "Bacharelado em Ciência da Computação · 2026 – atualmente", "text": "Estudo Ciência da Computação na CESAR School, localizada no Recife Antigo e integrada ao ecossistema de inovação do Porto Digital. A instituição utiliza metodologias de aprendizagem baseadas em problemas (PBL), aproximando a formação acadêmica dos desafios reais do mercado de tecnologia."}, "en": {"meta": "BSc in Computer Science · 2026 – present", "text": "I study Computer Science at CESAR School, located in Recife Antigo and part of the Porto Digital innovation ecosystem. The institution uses problem-based learning (PBL), connecting academic education with real-world challenges in the technology industry."}}[lang];
