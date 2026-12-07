@@ -763,3 +763,17 @@ footer {display:flex;align-items:center;justify-content:space-between;gap:12px;f
 .pokemon-audio-indicator span:nth-child(4) { animation-delay:-.48s !important; }
 @keyframes pokemon-audio-wave { from { transform:scaleY(.3); } to { transform:scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { #popup.visible.music-playing .pokemon-audio-indicator span { animation:none; } .pokemon-audio-indicator span:nth-child(2), .pokemon-audio-indicator span:nth-child(3) { transform:scaleY(.85); } }
+
+/* Compact technology stack on the home page */
+.tech-stack { padding: 0 0 22px; display: grid; gap: 14px; }
+.tech-group h2 { margin: 0 0 7px; font-size: 13px; font-weight: 500; color: var(--muted); line-height: 1.4; }
+.tech-icons { display: flex; flex-wrap: wrap; gap: 8px; }
+.tech-icon { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #242938; color: #fff; text-decoration: none; transition: transform .2s ease; }
+.tech-icon img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.tech-fallback { font-size: 10px; font-weight: 700; }
+.tech-icon:hover, .tech-icon:focus-visible { transform: translateY(-2px) scale(1.1); z-index: 2; }
+.tech-icon:focus-visible { outline: 2px solid #7952cc; outline-offset: 3px; }
+.tech-tooltip { position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 3px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); font-size: 11px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.tech-icon:hover .tech-tooltip, .tech-icon:focus-visible .tech-tooltip { opacity: 1; }
+body.preview-active main:has(.preview-selected) .tech-stack { filter: blur(3px); }
+@media (prefers-reduced-motion: reduce) { .tech-icon, .tech-tooltip { transition: none; } .tech-icon:hover, .tech-icon:focus-visible { transform: none; } }
