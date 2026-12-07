@@ -829,3 +829,36 @@ body.preview-active main:has(.preview-selected) .tech-stack { filter: blur(3px);
 @media (prefers-reduced-motion: reduce) {
     #intro { display: none; }
 }
+
+/* Mobile layout: preserve desktop styling and accommodate narrow touch screens. */
+@media (max-width: 600px) {
+    main { padding: 28px 20px 24px; min-width: 0; }
+    .profile > div, .tech-group, .page-content { min-width: 0; }
+    .profile .muted { line-height: 1.45; }
+    .controls { gap: 4px; margin-bottom: 22px; flex-wrap: wrap; }
+    .controls button, #sound-toggle { min-width: 44px; min-height: 44px; }
+    header nav { flex-wrap: wrap; }
+    header nav a { width: 44px; height: 44px; }
+    .tech-icons { gap: 10px; }
+    .tech-icon { width: 44px; height: 44px; }
+    .tech-icon img { width: 100%; height: 100%; }
+    .page-links { flex-wrap: wrap; gap: 8px 16px; }
+    .page-links a, .subpage .back { min-height: 44px; display: inline-flex; align-items: center; }
+    .page-content, .profile > div { overflow-wrap: anywhere; }
+    .academic-controls button { width: 44px; height: 44px; }
+    .academic-triptych { gap: 4px; }
+    #popup { max-width: calc(100vw - 20px); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow: hidden; }
+    .team { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(252px, calc(100vw - 44px)); }
+    .team img { max-width: 100%; height: auto; aspect-ratio: 1; }
+    #popup > img { max-height: 55vh; max-height: 55dvh; }
+}
+@media (max-width: 360px) {
+    main { padding-inline: 16px; }
+    footer { align-items: flex-start; flex-direction: column; gap: 4px; }
+    .cesar-heading h1 { font-size: 24px; }
+    .cesar-link { white-space: normal; }
+}
+@media (max-width: 600px) and (hover: none) {
+    .tech-icon:hover:not(:focus-visible) { transform: none; }
+    .tech-icon:hover:not(:focus-visible) .tech-tooltip { opacity: 0; visibility: hidden; }
+}
