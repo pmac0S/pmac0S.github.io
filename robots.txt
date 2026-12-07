@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pmac0s.github.io/sitemap.xml
