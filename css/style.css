@@ -813,3 +813,19 @@ body.preview-active main:has(.preview-selected) .tech-stack { filter: blur(3px);
 @media (prefers-reduced-motion: reduce) {
     .tech-tooltip, .tech-icon:hover .tech-tooltip, .tech-icon:focus-visible .tech-tooltip { transform: translateX(-50%); }
 }
+
+/* Acessibilidade: foco visível em todos os controles interativos. */
+:root { --keyboard-focus: #5145b5; }
+:root.dark { --keyboard-focus: #b5aaff; }
+:where(a[href], button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--keyboard-focus);
+    outline-offset: 4px;
+}
+@media (forced-colors: active) {
+    :where(a[href], button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid Highlight;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #intro { display: none; }
+}
