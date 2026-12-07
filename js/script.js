@@ -226,3 +226,10 @@ document.querySelectorAll('.academic-slide a').forEach(card => {
         motionKeys.forEach(key=>img.style.removeProperty(key));card.classList.remove('photo-moving');
     });
 });
+
+// Keep readable initials if a remote technology icon cannot be loaded.
+document.querySelectorAll('.tech-icon img').forEach(img => {
+    const fallback = () => { img.hidden = true; img.style.display = 'none'; };
+    img.addEventListener('error', fallback);
+    if (img.complete && !img.naturalWidth) fallback();
+});
