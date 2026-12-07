@@ -226,64 +226,17 @@ footer {
     pointer-events: none;
 }
 
-#intro i {
-    width: 32px;
-    height: 23px;
-    border-radius: 3px;
-    background: var(--c);
-    position: relative;
-    box-shadow: inset 0 -4px #0002;
-    animation: hop .85s infinite;
-    animation-delay: var(--d);
+#intro .intro-pokeball {
+    width: 64px;
+    height: 64px;
+    display: block;
+    transform-origin: center;
+    animation: pokeball-spin 1.2s linear infinite;
 }
 
-#intro i:before,#intro i:after {
-    content: '';
-    position: absolute;
-    top: -5px;
-    width: 10px;
-    height: 6px;
-    background: var(--c);
-    border-radius: 2px 2px 0 0;
-}
-
-#intro i:before {
-    left: 4px;
-}
-
-#intro i:after {
-    right: 4px;
-}
-
-#intro i:nth-child(1) {
-    --c: #e34242;
-    --d: 0s;
-}
-
-#intro i:nth-child(2) {
-    --c: #e9b921;
-    --d: .12s;
-}
-
-#intro i:nth-child(3) {
-    --c: #3475da;
-    --d: .24s;
-}
-
-#intro i:nth-child(4) {
-    --c: #329953;
-    --d: .36s;
-}
-
-@keyframes hop {
-    0%,60%,100% {
-        transform: translateY(0);
-    }
-
-    30% {
-        transform: translateY(-20px);
-    }
-
+@keyframes pokeball-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 @keyframes appear {
