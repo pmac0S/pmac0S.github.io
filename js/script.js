@@ -9,6 +9,15 @@ function update() {
     translations.forEach(e=>e.textContent=e.dataset[lang]);
     $('#pt').classList.toggle('active',lang==='pt');
     $('#en').classList.toggle('active',lang==='en');
+    for (const [id, label, locale] of [['pt','Português','pt-BR'],['en','English','en']]) {
+        const button=document.getElementById(id);
+        button.setAttribute('aria-label',label);
+        button.setAttribute('lang',locale);
+        button.setAttribute('aria-pressed',String(lang===id));
+    }
+    const portrait=document.querySelector('.portrait-trigger');
+    if(portrait) portrait.setAttribute('aria-label',lang==='pt'?'Ampliar fotografia de Pedro Ataide':'Enlarge photo of Pedro Ataide');
+    document.querySelectorAll('.academic-prev,.academic-next').forEach(button=>button.setAttribute('aria-label',button.classList.contains('academic-prev')?(lang==='pt'?'Fotografia anterior':'Previous photo'):(lang==='pt'?'Próxima fotografia':'Next photo')));
     ($('#theme')||$('#tema')).setAttribute('aria-label',lang==='pt'?(dark?'Ativar modo claro':'Ativar modo escuro'):(dark?'Switch to light mode':'Switch to dark mode'));
     ($('#theme')||$('#tema')).setAttribute('aria-pressed',String(dark));
     ($('#theme')||$('#tema')).title=($('#theme')||$('#tema')).getAttribute('aria-label');
@@ -37,7 +46,7 @@ update();
 // Animação de abertura
 const intro=$('#intro');
 if(!intro){}
-else if(sessionStorage.getItem('intro'))intro.remove();
+else if(sessionStorage.getItem('intro') || matchMedia('(prefers-reduced-motion: reduce)').matches)intro.remove();
 else {
     sessionStorage.setItem('intro','1');
     setTimeout(()=> {
@@ -62,6 +71,8 @@ function close() {
     popup.classList.remove("visible");
     document.body.classList.remove("preview-active", "map-preview-active");
     current?.classList.remove("preview-selected");
+    if(current?.matches("button")) current.setAttribute("aria-expanded","false");
+    popup.setAttribute("aria-hidden","true");
     current=null;
     resetMotion();
 }
@@ -107,6 +118,8 @@ function show(e) {
         popup.append(img)
     }
     popup.hidden=false;
+    popup.setAttribute("aria-hidden","false");
+    if(e.matches("button")) e.setAttribute("aria-expanded","true");
     if(e.closest("section") || k === "map") {
         document.body.classList.add("preview-active");
         if(k === "map") document.body.classList.add("map-preview-active");
@@ -159,6 +172,10 @@ reducedMotion.addEventListener('change',resetMotion);
 
 // Eventos de interação
 document.querySelectorAll('.hover').forEach(e=> {
+    if(popup && e.matches('button')) {
+        e.setAttribute('aria-controls','popup');
+        e.setAttribute('aria-expanded','false');
+    }
     e.addEventListener('pointerenter',v=> {
         if(v.pointerType==='mouse'){show(e);movePreview(v,e)}
     });
