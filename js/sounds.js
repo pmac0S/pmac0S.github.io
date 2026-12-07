@@ -6,7 +6,7 @@
     const key = 'portfolio-sound';
     let enabled = true;
     try { enabled = localStorage.getItem(key) !== 'off'; } catch (_) {}
-    let context, hoverVoice, lastHover = -Infinity;
+    let context, hoverVoice, lastHover = -Infinity, unlockPending;
     const selector = 'a[href], button, .hover, [role="button"], [data-popup]';
     const target = node => node instanceof Element ? node.closest(selector) : null;
     const valid = el => el && !el.matches(':disabled,[aria-disabled="true"]');
@@ -33,14 +33,22 @@
     }
     function stopMusic() {
         showMusicIndicator(false);
-        if (music) { music.pause(); music.currentTime = 0; }
+        const track = music;
         music = null; currentRegion = null;
+        if (track) {
+            track.pause();
+            // Release the media resource and cancel any outstanding download.
+            track.removeAttribute('src');
+            track.load();
+        }
     }
     function playRegion(region) {
         if (!enabled) return;
         if (currentRegion === region) return;
         stopMusic();
-        const track = new window.Audio(`audio/${region.toLowerCase()}.mp3`);
+        const track = new window.Audio();
+        track.preload = 'none';
+        track.src = `audio/${region.toLowerCase()}.mp3`;
         track.volume = 0.45;
         music = track; currentRegion = region;
         track.loop = true;
@@ -75,7 +83,14 @@
         if (!enabled) return Promise.resolve(false);
         try {
             context ||= new AudioContextClass({latencyHint:'interactive'});
-            return (context.state === 'running' ? Promise.resolve() : context.resume()).then(() => context.state === 'running').catch(() => false);
+            if (context.state === 'running') return Promise.resolve(true);
+            if (!unlockPending) {
+                unlockPending = context.resume()
+                    .then(() => enabled && context.state === 'running')
+                    .catch(() => false)
+                    .finally(() => { unlockPending = null; });
+            }
+            return unlockPending;
         } catch (_) { return Promise.resolve(false); }
     }
     function stopHover() {
@@ -104,7 +119,10 @@
         osc.start(t); osc.stop(t+duration+.1);
         if (hover) hoverVoice = {osc,gain};
     }
-    for (const event of ['pointerdown','keydown','touchend']) window.addEventListener(event,unlock,{capture:true,passive:true});
+    function unlockOnGesture() {
+        if (enabled && context?.state !== 'running') unlock();
+    }
+    for (const event of ['pointerdown','keydown','touchend']) window.addEventListener(event,unlockOnGesture,{capture:true,passive:true});
     document.addEventListener('pointerover',e => {
         if (e.pointerType !== 'mouse') return;
         const el = target(e.target);
