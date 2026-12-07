@@ -773,7 +773,43 @@ footer {display:flex;align-items:center;justify-content:space-between;gap:12px;f
 .tech-fallback { font-size: 10px; font-weight: 700; }
 .tech-icon:hover, .tech-icon:focus-visible { transform: translateY(-2px) scale(1.1); z-index: 2; }
 .tech-icon:focus-visible { outline: 2px solid #7952cc; outline-offset: 3px; }
-.tech-tooltip { position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 3px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); font-size: 11px; opacity: 0; pointer-events: none; transition: opacity .15s; }
-.tech-icon:hover .tech-tooltip, .tech-icon:focus-visible .tech-tooltip { opacity: 1; }
+.tech-tooltip {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    transform: translate(-50%, 4px) scale(.96);
+    transform-origin: bottom center;
+    white-space: nowrap;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--panel);
+    color: var(--fg);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: 0 4px 12px #0002;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .16s ease, transform .16s ease, visibility .16s;
+}
+.tech-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transform: translate(-50%, -3px) rotate(45deg);
+}
+.tech-icon:hover .tech-tooltip, .tech-icon:focus-visible .tech-tooltip { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
 body.preview-active main:has(.preview-selected) .tech-stack { filter: blur(3px); }
 @media (prefers-reduced-motion: reduce) { .tech-icon, .tech-tooltip { transition: none; } .tech-icon:hover, .tech-icon:focus-visible { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .tech-tooltip, .tech-icon:hover .tech-tooltip, .tech-icon:focus-visible .tech-tooltip { transform: translateX(-50%); }
+}
