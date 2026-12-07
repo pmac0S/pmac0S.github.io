@@ -43,16 +43,33 @@ $('#en').onclick=()=> {
 };
 update();
 
-// Animação de abertura
-const intro=$('#intro');
-if(!intro){}
-else if(sessionStorage.getItem('intro') || matchMedia('(prefers-reduced-motion: reduce)').matches)intro.remove();
-else {
-    sessionStorage.setItem('intro','1');
-    setTimeout(()=> {
-        intro.classList.add('hide');
-        setTimeout(()=>intro.remove(),320)
-    },1250)
+// Abertura: Pokébola, cartão e portfólio
+const intro=$('#intro'), welcome=$('#welcome-screen');
+if(intro && welcome){
+    const main=$('main'), landscape=$('.landscape-band'), card=$('#welcome-card');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let entered=false;
+    try { entered=sessionStorage.getItem('portfolio-entered')==='1'; } catch(e){}
+    if(entered){ intro.remove(); }
+    else {
+        main.inert=true;
+        if(landscape) landscape.inert=true;
+        document.body.classList.add('welcome-active');
+        welcome.hidden=false;
+        const reveal=()=>{intro.remove(); card.focus({preventScroll:true});};
+        if(reduced) reveal();
+        else setTimeout(()=>{intro.classList.add('hide'); setTimeout(reveal,320);},1250);
+        card.addEventListener('click',()=>{
+            try {sessionStorage.setItem('portfolio-entered','1');} catch(e){}
+            welcome.hidden=true;
+            document.body.classList.remove('welcome-active');
+            main.inert=false;
+            if(landscape) landscape.inert=false;
+            const heading=main.querySelector('h1');
+            if(heading){heading.tabIndex=-1; heading.focus({preventScroll:true});}
+            window.scrollTo(0,0);
+        });
+    }
 }
 
 // Equipes Pokémon por região

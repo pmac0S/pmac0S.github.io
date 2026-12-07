@@ -831,3 +831,21 @@ body.preview-active main:has(.preview-selected) .tech-stack { filter: blur(3px);
 @media (hover: hover) and (pointer: fine) { .showcase .showcase-card:hover { transform: translateY(-2px); border-color: var(--muted); } }
 @media (prefers-reduced-motion: reduce) { .showcase .showcase-card { transition: none; } .showcase .showcase-card:hover { transform: none; } }
 @media (max-width: 480px) { .showcase .showcase-card { padding: 15px; } }
+
+/* Cartão de entrada Pokémon */
+#welcome-screen[hidden]{display:none}
+body.welcome-active{overflow:hidden}
+body.welcome-active main,body.welcome-active .landscape-band{visibility:hidden}
+#welcome-screen{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:24px;background:var(--bg);overflow:auto}
+#welcome-card{display:flex;align-items:center;gap:24px;text-align:left;width:min(100%,460px);padding:32px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 20px 60px #0002;transition:transform .25s,box-shadow .25s;animation:appear .45s ease both}
+#welcome-card:hover{transform:translateY(-4px);box-shadow:0 24px 65px #0003}
+#welcome-card:focus-visible{outline:2px solid #7865df;outline-offset:5px}
+.welcome-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.welcome-copy strong{font-size:clamp(22px,5vw,30px);line-height:1.15;letter-spacing:-.04em}
+.welcome-accent{color:#7865df}
+.welcome-sub,.welcome-hint{font-size:12px;color:var(--muted)}
+.welcome-details{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:18px 0;font-size:12px;line-height:1.4}
+.welcome-details span:nth-child(odd){font-size:10px;letter-spacing:.07em;color:var(--muted)}
+.welcome-sprite{width:96px;height:96px;object-fit:contain;image-rendering:pixelated;transition:transform .2s;flex-shrink:0}
+#welcome-card:hover .welcome-sprite{transform:translateY(-5px)}
+@media(max-width:480px){#welcome-card{padding:22px;gap:10px}.welcome-sprite{width:64px;height:80px}.welcome-details{gap:8px}}
