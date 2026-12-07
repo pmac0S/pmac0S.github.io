@@ -862,3 +862,19 @@ body.preview-active main:has(.preview-selected) .tech-stack { filter: blur(3px);
     .tech-icon:hover:not(:focus-visible) { transform: none; }
     .tech-icon:hover:not(:focus-visible) .tech-tooltip { opacity: 0; visibility: hidden; }
 }
+
+/* Project showcase — scoped to the projects page */
+.showcase { display: grid; gap: 16px; margin: 20px 0 28px; }
+.showcase .showcase-card { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--panel); min-width: 0; transition: border-color .2s, transform .2s; }
+.showcase .showcase-card h2 { margin: 4px 0 10px; font-size: 22px; }
+.showcase .showcase-card p { margin: 0 0 12px; font-size: 15px; }
+.showcase .showcase-kicker, .showcase .showcase-detail { color: var(--muted); font-size: 13px; }
+.showcase .showcase-tech { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 16px 0; }
+.showcase .showcase-tech li { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 12px; line-height: 1.4; }
+.showcase .showcase-tech img { display: block; border-radius: 5px; }
+.showcase .showcase-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.showcase .showcase-link { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600; }
+.showcase .showcase-link:hover, .showcase .showcase-link:focus-visible { border-color: currentColor; }
+@media (hover: hover) and (pointer: fine) { .showcase .showcase-card:hover { transform: translateY(-2px); border-color: var(--muted); } }
+@media (prefers-reduced-motion: reduce) { .showcase .showcase-card { transition: none; } .showcase .showcase-card:hover { transform: none; } }
+@media (max-width: 480px) { .showcase .showcase-card { padding: 15px; } }
