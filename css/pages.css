@@ -1,0 +1,21 @@
+/* Projects and studies — editorial layout */
+.projects-page .page-title,.studies-page .page-title{font-size:32px;letter-spacing:-1px;color:var(--fg);background:none;-webkit-text-fill-color:currentColor}
+.projects-page .page-content,.studies-page .page-content{padding:24px 0 12px}
+.projects-page .showcase{gap:0;margin:8px 0 16px}
+.projects-page .showcase .showcase-card{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:24px 0;transform:none;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.projects-page .project-number{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.projects-page .showcase .showcase-card h2{font-size:22px;line-height:1.3;margin:5px 0 8px;letter-spacing:-.5px}
+.projects-page .showcase .showcase-card p{font-size:14px;line-height:1.65;margin:0 0 8px}
+.projects-page .showcase .showcase-detail{font-size:13px;color:var(--muted)}
+.projects-page .showcase-tech{gap:10px;margin:14px 0}
+.projects-page .showcase-tech li{border:0;padding:0;font-size:12px;color:var(--muted)}
+.projects-page .showcase-link{min-height:36px;padding:5px 10px;font-size:12px}
+.projects-page .showcase-actions a:first-child{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.studies-page .page-content section{border:0;padding:0;margin:0 0 32px}
+.studies-page .page-content section h2{font-size:17px;margin:0 0 8px;letter-spacing:-.2px}
+.studies-page .certificado{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:16px 0}
+.studies-page .certificado h3{font-size:15px;line-height:1.4;margin:0 0 4px}
+.studies-page .certificado p{font-size:13px;line-height:1.5;margin:0 0 3px;color:var(--muted)}
+.studies-page .certificado a{white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:4px 10px}
+.studies-page .certificado a:hover{border-color:var(--fg)}
+@media(max-width:480px){.projects-page .showcase .showcase-card{grid-template-columns:26px minmax(0,1fr);gap:8px}.studies-page .certificado{grid-template-columns:1fr}.studies-page .certificado a{justify-self:start;min-height:44px}.projects-page .showcase-link{min-height:44px}}
