@@ -209,37 +209,6 @@ footer {
     margin: auto;
 }
 
-#intro {
-    position: fixed;
-    inset: 0;
-    background: var(--bg);
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-    transition: opacity .3s;
-}
-
-#intro.hide {
-    opacity: 0;
-    pointer-events: none;
-}
-
-#intro .intro-pokeball {
-    width: 64px;
-    height: 64px;
-    display: block;
-    transform-origin: center;
-    image-rendering: pixelated;
-    animation: pokeball-spin 1.2s steps(12, end) infinite;
-}
-
-@keyframes pokeball-spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
 @keyframes appear {
     from {
         opacity: 0;
@@ -273,10 +242,6 @@ footer {
     *,*::before,*::after {
         animation: none!important;
         transition: none!important;
-    }
-
-    #intro {
-        display: none;
     }
 
 }
@@ -779,9 +744,6 @@ body.preview-active main:has(.preview-selected) .tech-stack { filter: blur(3px);
     :where(a[href], button, input, select, textarea, [tabindex]):focus-visible {
         outline: 2px solid Highlight;
     }
-}
-@media (prefers-reduced-motion: reduce) {
-    #intro { display: none; }
 }
 
 /* Mobile layout: preserve desktop styling and accommodate narrow touch screens. */

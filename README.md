@@ -24,7 +24,7 @@ O portfólio não exige framework, backend ou instalação de dependências. Pyt
 ## Funcionalidades
 
 - Temas claro e escuro e alternância entre português e inglês, com preferências salvas em `localStorage`.
-- Animação de abertura controlada por `sessionStorage` e respeito à preferência por movimento reduzido.
+- Cartão de boas-vindas exibido diretamente em toda visita ou atualização da página inicial, com respeito à preferência por movimento reduzido.
 - Pré-visualizações de fotografias, referências culturais e equipes Pokémon.
 - Galeria acadêmica e seção de tecnologias com ícones e tooltips.
 - Efeitos sonoros sintetizados pela Web Audio API, músicas regionais em MP3 e controle de áudio.

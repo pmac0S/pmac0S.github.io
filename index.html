@@ -42,14 +42,19 @@
 </script>
 <link href="img/favicon.png?v=6" rel="icon" sizes="128x128" type="image/png"/>
 <link href="css/style.css" rel="stylesheet"/>
+<script>
+try { document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark'); } catch(e) {}
+</script>
+<noscript><style>
+body.welcome-active { overflow: auto; }
+body.welcome-active #welcome-screen { display: none; }
+body.welcome-active main, body.welcome-active .landscape-band { visibility: visible; }
+</style></noscript>
 <script defer="" src="js/script.js"></script>
 <script defer src="js/sounds.js"></script>
 </head>
-<body>
-<div aria-hidden="true" id="intro">
-<img class="intro-pokeball" src="img/pokeball-pixel.png" alt="" width="32" height="32" fetchpriority="high"/>
-</div>
-<section id="welcome-screen" hidden aria-label="Apresentação">
+<body class="welcome-active">
+<section id="welcome-screen" aria-label="Apresentação">
 <button type="button" id="welcome-card">
 <span class="welcome-copy"><strong>Pedro <span class="welcome-accent">Ataide</span></strong>
 <span class="welcome-sub" data-en="Computer Science student">Estudante de Ciência da Computação</span>
